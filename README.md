@@ -1,18 +1,41 @@
-## Getting Started
+# CSC227 — CPU Scheduler Simulation
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A small Java simulation of CPU scheduling (SJF, Round Robin, Priority). The program reads jobs from `job.txt`, loads them into memory, and runs the chosen scheduler while printing statistics.
 
-## Folder Structure
+## Build & Run
 
-The workspace contains two folders by default, where:
+1. Compile sources to `bin`:
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+```bash
+javac -d bin src/*.java
+```
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+2. Run the program (keep `job.txt` in the project root):
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+```bash
+java -cp bin Main
+```
 
-## Dependency Management
+When running, the program will prompt to choose an algorithm:
+- Enter `1` for SJF
+- Enter `2` for Round Robin
+- Enter `3` for Priority
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Input
+
+Place `job.txt` in the project root. The program's `FileReaderTask` reads that file to create jobs.
+
+## Project files (src)
+
+- `Main.java` — program entry, starts FileReader, Loader, and Scheduler.
+- `FileReaderTask.java` — reads `job.txt` into the job queue.
+- `LoaderTask.java` — moves jobs into memory/ready queue.
+- `Scheduler.java` — scheduling logic (SJF, RR, Priority).
+- `MemoryManager.java`, `PCB.java` — memory and process control block utilities.
+
+## Notes
+
+- Memory manager default size = 2048 (set in `Main`).
+- The program uses simple console prompts; run in a terminal for interactive input.
+
+Short and simple — update as needed.
