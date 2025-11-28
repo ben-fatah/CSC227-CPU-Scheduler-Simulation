@@ -38,11 +38,19 @@ public class Main {
             new Thread(() -> {
                 scheduler.runSJF();
             }).start();
-        }if (choice == 2) {
+         } else if (choice == 2) {
              new Thread(() -> {
                 scheduler.runRR();
             }).start();
+        } else if (choice == 3) {
+            new Thread(() -> {
+                scheduler.runPriority();
+            }).start();
+        } else {
+            System.out.println("Invalid choice. Exiting...");
+            System.exit(1);
         }
+
 
         // مراقبة لإنهاء البرنامج (Optional Monitor Loop)
         while (scheduler.getTerminatedCount() < totalJobs) {
