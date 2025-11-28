@@ -261,7 +261,7 @@ public void printStatistics() {
             System.out.println("Average Waiting Time: " + String.format("%.2f", avgWait));
             System.out.println("Average Turnaround Time: " + String.format("%.2f", avgTurnaround));
         }
-    }// ... (باقي الكود لحساب المتوسط) ...
+    }
     
     
     // دالة مساعدة لمعرفة هل انتهينا أم لا (تستخدم لكسر الحلقة)
